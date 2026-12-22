@@ -101,7 +101,11 @@ td a{color:inherit;font-weight:700}
 .bars .tr{height:10px;background:var(--panel);border-radius:5px;overflow:hidden}
 .bars .fl{height:100%;background:var(--slate)}
 .kth{font-size:22px;margin:26px 0 10px}
-.kt{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
+.kt{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;align-items:start}
+.ktw .ktc{grid-column:1/-1}
+.ktw ul.fx{columns:2 360px;column-gap:28px}
+.ktw ul.fx li{break-inside:avoid}
+.ktw .yb{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:0 28px}
 .ktc{border:1px solid var(--line);border-radius:8px;padding:16px}
 .ktc h3{font-size:20px;margin-bottom:8px}
 .ktc h4{margin:12px 0 4px;font-size:14px;color:var(--mut)}
@@ -170,7 +174,7 @@ sub,sup{font-size:.72em;line-height:0}
  </section>
  <section id="v-cau" class="view"></section>
  <section id="v-lam-bai" class="view"></section>
- <section id="v-kien-thuc" class="view"></section>
+ <section id="v-kien-thuc" class="view ktw"></section>
  <section id="v-de-thi" class="view"></section>
  <section id="v-ly-thuyet" class="view"></section>
  <section id="v-cau-sai" class="view"></section>
@@ -466,9 +470,9 @@ function renderResult(auto){
 /* ---------- kiến thức ---------- */
 function renderKT(){
  var cnt={};DATA.qs.forEach(function(x){cnt[x.topic]=(cnt[x.topic]||0)+1;});
- $('v-kien-thuc').innerHTML='<h2 style="font-size:32px;margin-bottom:6px">Kiến thức cần nhớ</h2><p class="muted">Xếp theo 11 chương của đề cương. Mỗi thẻ có công thức, ý chính và bẫy hay gặp.</p>'+
+ $('v-kien-thuc').innerHTML='<h2 style="font-size:32px;margin-bottom:6px">Kiến thức cần nhớ</h2><p class="muted">Xếp theo 11 chương của đề cương. Mỗi thẻ có công thức kèm ý nghĩa, ý chính và bẫy hay gặp.</p>'+
  DATA.chapters.map(function(ch){var ks=DATA.kt.filter(function(k){return k.ch===ch.ch;});if(!ks.length)return '';
- return '<h3 class="kth" id="ktch'+ch.ch+'">'+esc(ch.n)+'</h3><div class="kt">'+ks.map(function(k){return '<section class="ktc" id="kt-'+k.topic+'"><h3>'+esc(k.title)+'</h3><h4>Công thức</h4><ul class="fx">'+k.f.map(function(s,i){var m=k.fm&&k.fm[i];return '<li>'+FMT(s)+(m?'<div class="fm">'+FMT(m)+'</div>':'')+'</li>';}).join('')+'</ul><h4>Ý chính</h4><ul>'+k.y.map(function(s){return '<li>'+FMT(s)+'</li>';}).join('')+'</ul><h4>Bẫy hay gặp</h4><ul class="trap">'+k.b.map(function(s){return '<li>'+FMT(s)+'</li>';}).join('')+'</ul><div class="row"><button class="btn" type="button" data-t="'+k.topic+'">Luyện 10 câu dạng này ('+(cnt[k.topic]||0)+')</button></div></section>';}).join('')+'</div>';}).join('')+
+ return '<h3 class="kth" id="ktch'+ch.ch+'">'+esc(ch.n)+'</h3><div class="kt">'+ks.map(function(k){return '<section class="ktc" id="kt-'+k.topic+'"><h3>'+esc(k.title)+'</h3><h4>Công thức</h4><ul class="fx">'+k.f.map(function(s,i){var m=k.fm&&k.fm[i];return '<li>'+FMT(s)+(m?'<div class="fm">'+FMT(m)+'</div>':'')+'</li>';}).join('')+'</ul><div class="yb"><div><h4>Ý chính</h4><ul>'+k.y.map(function(s){return '<li>'+FMT(s)+'</li>';}).join('')+'</ul></div><div><h4>Bẫy hay gặp</h4><ul class="trap">'+k.b.map(function(s){return '<li>'+FMT(s)+'</li>';}).join('')+'</ul></div></div><div class="row"><button class="btn" type="button" data-t="'+k.topic+'">Luyện 10 câu dạng này ('+(cnt[k.topic]||0)+')</button></div></section>';}).join('')+'</div>';}).join('')+
  '<h3 class="kth">Mẹo máy tính</h3><div class="kt"><section class="ktc"><h3>Bấm Casio nhanh</h3><ul>'+DATA.casio.map(function(s){return '<li>'+esc(s)+'</li>';}).join('')+'</ul></section></div>';
  $('v-kien-thuc').querySelectorAll('button[data-t]').forEach(function(b){b.onclick=function(){var t=b.dataset.t;CFG.topics={};CFG.topics[t]=true;CFG.srcs={};CFG.only='';
   start(DATA.qs.filter(function(x){return x.topic===t;}),10,false);location.hash='lam-bai';};});
