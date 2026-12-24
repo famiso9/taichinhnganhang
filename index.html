@@ -128,6 +128,8 @@ dl.kn{display:grid;grid-template-columns:minmax(160px,max-content) 1fr;gap:6px 1
 .wdbody{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);cursor:auto}
 .wdempty a{color:var(--acc)}.btn.danger{color:var(--bad);border-color:var(--bad)}
 @media (max-width:600px){.wdtiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.wdtiles .tile{padding:10px}.wdtiles .tile b{font-size:20px}.wdc{padding:12px}.wdcode{margin-left:0}}
+.gt{margin:6px 0;padding-left:20px}.gt li{margin:6px 0}.gt a{color:var(--acc);text-decoration:none}
+.gtk{display:inline-grid;place-items:center;min-width:26px;height:26px;border:1px solid var(--line);border-radius:6px;font-size:14px;padding:0 4px}
 .tbtn{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
 .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
 .bar input[type=search]{flex:1 1 240px;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);min-height:44px}
@@ -249,6 +251,7 @@ sub,sup{font-size:.72em;line-height:0}
  <div class="grp">Tra cứu</div>
  <a href="#so-tay" id="t-so-tay"><span class="ic" aria-hidden="true">∑</span>Sổ tay công thức</a>
  <a href="#kho" id="t-kho"><span class="ic" aria-hidden="true">⌕</span>Câu hỏi</a>
+ <a href="#gioi-thieu" id="t-gioi-thieu"><span class="ic" aria-hidden="true">ⓘ</span>Giới thiệu</a>
 </nav></aside>
 <div class="scrim" id="scrim"></div>
 <main id="main">
@@ -293,6 +296,7 @@ sub,sup{font-size:.72em;line-height:0}
  <section id="v-meo-may" class="view"></section>
  <section id="v-thong-ke" class="view"></section>
  <section id="v-so-tay" class="view"></section>
+ <section id="v-gioi-thieu" class="view"></section>
  <noscript><div id="static"><p>Tài chính doanh nghiệp: 454 câu trắc nghiệm, chia theo dạng:</p><ul><li>Báo cáo tài chính & dòng tiền: 13 câu</li><li>Giá trị thời gian của tiền: 12 câu</li><li>Trái phiếu & lãi suất: 27 câu</li><li>Định giá cổ phiếu: 6 câu</li><li>Rủi ro, lợi nhuận & CAPM: 19 câu</li><li>Chi phí từng nguồn vốn: 52 câu</li><li>WACC & điểm gãy: 36 câu</li><li>Dòng tiền dự án: 23 câu</li><li>NPV, IRR, PP, PI: 54 câu</li><li>Kịch bản & Monte Carlo: 61 câu</li><li>Dự án loại trừ & crossover: 17 câu</li><li>Khác tuổi thọ: EAA, EAC: 14 câu</li><li>Hòa vốn & độ nhạy: 13 câu</li><li>Đòn bẩy & EBIT–EPS: 13 câu</li><li>Cấu trúc vốn: 19 câu</li><li>Đại diện & thị trường: 31 câu</li><li>Chính sách cổ tức: 18 câu</li><li>Vốn lưu động: 13 câu</li><li>Kế hoạch tài chính, định giá & M&A: 13 câu</li></ul><p>Trang cần bật JavaScript để làm bài.</p></div></noscript>
 </main>
 </div>
@@ -620,6 +624,24 @@ function ovList(rows){return '<div class="ovl">'+rows.map(function(r){return '<a
 function lvCard(t,r,d,pc,extra){return '<section class="lvc"><div class="lvh"><h2>'+esc(t)+'</h2><span class="muted small">'+esc(r)+'</span></div>'+(d?'<p class="muted">'+esc(d)+'</p>':'')+(pc==null?'':'<div class="pbar"><i style="width:'+pc+'%"></i></div>')+(extra||'')+'</section>';}
 function pager2(list,i,pre){var a=list[i-1],b=list[i+1];return '<div class="pager pg2">'+(a?'<a class="btn" href="#'+pre+':'+a.id+'">← '+esc(a.lab)+'</a>':'<span></span>')+(b?'<a class="btn" href="#'+pre+':'+b.id+'">'+esc(b.lab)+' →</a>':'<span></span>')+'</div>';}
 function ktCards(ks,cnt){return '<div class="kt">'+ks.map(function(k){return '<section class="ktc" id="kt-'+k.topic+'"><h3>'+esc(k.title)+'</h3><h4>Công thức</h4><ul class="fx">'+k.f.map(function(s,i){var m=k.fm&&k.fm[i];return '<li>'+FMT(s)+(m?'<div class="fm">'+FMT(m)+'</div>':'')+'</li>';}).join('')+'</ul><div class="yb"><div><h4>Ý chính</h4><ul>'+k.y.map(function(s){return '<li>'+FMT(s)+'</li>';}).join('')+'</ul></div><div><h4>Bẫy hay gặp</h4><ul class="trap">'+k.b.map(function(s){return '<li>'+FMT(s)+'</li>';}).join('')+'</ul></div></div><div class="row"><button class="btn" type="button" data-t="'+k.topic+'">Luyện 10 câu dạng này ('+(cnt[k.topic]||0)+')</button></div></section>';}).join('')+'</div>';}
+function renderGT(){
+ var nq=DATA.qs.length,ne=DATA.exams.length,nst=DATA.st.length;
+ function li(h,t,d){return '<li><a href="#'+h+'"><b>'+t+'</b></a>: '+d+'</li>';}
+ $('v-gioi-thieu').innerHTML='<h1 class="pt">Giới thiệu</h1><p>Trang ôn thi cuối kỳ môn Tài chính doanh nghiệp, cao học Tài chính – Ngân hàng. Trang có '+nq+' câu trắc nghiệm có lời giải từng bước, '+ne+' đề cuối kỳ, kiến thức 11 chương, sổ tay '+nst+' công thức và mẹo bấm máy tính Casio.</p>'+
+ lvCard('Các mục trên trang','','',null,'<ul class="gt">'+
+  li('kien-thuc','Kiến thức cần nhớ','11 chương theo đề cương. Mỗi chương có 4 mục: Tổng quan, Thẻ kiến thức, Câu hỏi lý thuyết, Ví dụ có số. Bấm tên mục để mở; mỗi lần chỉ mở một mục.')+
+  li('de-thi','Đề cuối kỳ','Đề A đến H, làm như đề in, có đồng hồ đếm giờ và chữa từng câu.')+
+  li('lam-bai','Làm bài','Bấm Bắt đầu để có một đề 20 câu ngẫu nhiên theo cấu trúc đề cuối kỳ, 60 phút. Nộp bài để chấm điểm, Chữa bài để xem đáp án ngay (không tính điểm), Bỏ bài để làm đề khác.')+
+  li('cau-sai','Câu sai','Câu làm sai hoặc bỏ trống được lưu lại để ôn. Làm đúng 2 lần liên tiếp thì câu chuyển sang Đã thành thạo.')+
+  li('meo-may','Mẹo máy tính','Cách bấm Casio fx-570VN Plus và fx-580VN X cho các dạng bài hay gặp.')+
+  li('thong-ke','Thống kê','Số câu đã làm, tỷ lệ đúng theo từng chương và các lần làm bài gần đây.')+
+  li('so-tay','Sổ tay công thức','Tra công thức theo tên hoặc theo chương, kèm điều kiện dùng, ví dụ, cách bấm máy và lỗi hay gặp.')+
+  li('kho','Câu hỏi','Xem toàn bộ câu hỏi, tìm theo mã (VD TD07) hoặc chữ trong đề.')+'</ul>')+
+ lvCard('Giao diện sáng và tối','','',null,'<ul class="gt"><li>Nút <span class="gtk">◐</span> ở góc phải thanh trên cùng.</li><li>Bấm một lần để đổi sang nền tối, bấm lần nữa để về nền sáng.</li><li>Trang nhớ lựa chọn này cho những lần mở sau trên cùng trình duyệt.</li><li>Khi chưa bấm lần nào, trang theo chế độ sáng hay tối đang cài trên máy.</li></ul><div class="row"><button class="btn" type="button" id="gtTheme">◐ Thử đổi ngay</button></div>')+
+ lvCard('Tìm câu hỏi nhanh','','',null,'<p>Gõ mã câu (VD TD07) hoặc vài chữ trong đề vào ô tìm ở thanh trên cùng. Kết quả tự hiện ở mục Câu hỏi.</p>')+
+ lvCard('Dùng trên điện thoại','','',null,'<p>Menu bên trái được thu gọn. Bấm nút <span class="gtk">☰</span> ở góc trái thanh trên để mở, bấm ra ngoài menu để đóng.</p>');
+ $('gtTheme').onclick=function(){$('themeBtn').click();};
+}
 var STQ='',STC='';
 function renderST(){
  var v=$('v-so-tay'),CH={},TN={},TC;DATA.chapters.forEach(function(c){CH[c.ch]=c;});TC={};DATA.kt.forEach(function(k){TN[k.topic]=k.title;TC[k.topic]=k.ch;});
@@ -854,7 +876,7 @@ function route(){
  if(/^(de-thi|ly-thuyet|kien-thuc|meo-may):/.test(h)){sub=h.slice(h.indexOf(':')+1);h=h.slice(0,h.indexOf(':'));}
  if(h==='ly-thuyet'){h='kien-thuc';if(/^ch\d+$/.test(sub))sub='kt'+sub;}
  if(h==='kien-thuc'&&sub==='ktcasio'){h='meo-may';sub='';}
- var views={'kho':1,'lam-bai':1,'kien-thuc':1,'de-thi':1,'cau-sai':1,'meo-may':1,'thong-ke':1,'so-tay':1};
+ var views={'kho':1,'lam-bai':1,'kien-thuc':1,'de-thi':1,'cau-sai':1,'meo-may':1,'thong-ke':1,'so-tay':1,'gioi-thieu':1};
  var name=views[h]?h:(BYC[h]?'cau':'kien-thuc');
  document.querySelectorAll('.view').forEach(function(v){v.classList.toggle('on',v.id==='v-'+name);});
  document.querySelectorAll('nav.tabs a').forEach(function(a){a.classList.toggle('on',!sub&&a.id==='t-'+(name==='cau'?'kho':name));});updSide();
@@ -869,6 +891,7 @@ function route(){
  else if(name==='meo-may')renderMeo();
  else if(name==='thong-ke')renderTK();
  else if(name==='so-tay')renderST();
+ else if(name==='gioi-thieu')renderGT();
  else renderWrong();
  if(sub||name==='kien-thuc'||name==='de-thi'||name==='meo-may'){try{window.scrollTo(0,0);}catch(e){}}
 }
