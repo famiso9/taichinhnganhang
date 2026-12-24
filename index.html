@@ -6,7 +6,7 @@
 <title>Tài chính doanh nghiệp</title>
 <meta name="claude:search" content="Trang ôn thi trắc nghiệm Tài chính doanh nghiệp bậc cao học: thư viện câu hỏi có mã, mục lục dạng sách, tìm kiếm và lọc theo dạng bài, nguồn đề. Người dùng bấm chọn đáp án, nộp bài để chấm điểm, xem lời giải từng bước, ôn lại câu sai và đọc thẻ kiến thức cần nhớ. Giống ngân hàng câu hỏi, đề thi thử có bấm giờ.">
 <style>
-:root{color-scheme:light dark;--page:light-dark(#f4f7fb,#0b1220);--bg:light-dark(#ffffff,#111b2e);--ink:light-dark(#14213d,#e6edf7);--mut:light-dark(#56627a,#9aa9c2);--line:light-dark(#dbe3ee,#22324d);--panel:light-dark(#eef3fa,#16233a);--acc:light-dark(#1f6feb,#5b9dff);--acc-ink:#fff;--acc2:light-dark(#e7f0ff,#16294a);--navy:#0b2545;--navy2:light-dark(#13315c,#1a3a6b);--side:light-dark(#0b2545,#08101e);--sideink:#d6e2f5;--sideon:light-dark(#1f6feb,#2a62c9);--teal:light-dark(#0e8a7d,#3cc3b3);--ok:light-dark(#1a7f45,#4cc47f);--bad:light-dark(#c4372c,#ff7b6e);--okbg:light-dark(#e6f4ec,#13281d);--badbg:light-dark(#fbe9e7,#2d1715);--slate:light-dark(#13315c,#9cc2ff);--warn:light-dark(#b45309,#f5a524);--warnbg:light-dark(#fff3e2,#2e2210)}
+:root{color-scheme:light dark;--page:light-dark(#cde5ea,#0b1220);--bg:light-dark(#ffffff,#111b2e);--ink:light-dark(#14213d,#e6edf7);--mut:light-dark(#56627a,#9aa9c2);--line:light-dark(#dbe3ee,#22324d);--panel:light-dark(#eef3fa,#16233a);--acc:light-dark(#1f6feb,#5b9dff);--acc-ink:#fff;--acc2:light-dark(#e7f0ff,#16294a);--navy:#0b2545;--navy2:light-dark(#13315c,#1a3a6b);--side:light-dark(#0b2545,#08101e);--sideink:#d6e2f5;--sideon:light-dark(#1f6feb,#2a62c9);--teal:light-dark(#0e8a7d,#3cc3b3);--ok:light-dark(#1a7f45,#4cc47f);--bad:light-dark(#c4372c,#ff7b6e);--okbg:light-dark(#e6f4ec,#13281d);--badbg:light-dark(#fbe9e7,#2d1715);--slate:light-dark(#13315c,#9cc2ff);--warn:light-dark(#b45309,#f5a524);--warnbg:light-dark(#fff3e2,#2e2210)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--page);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;-webkit-text-size-adjust:100%;overflow-x:clip}
@@ -402,7 +402,7 @@ function updArr(){var cur=decodeURIComponent(location.hash.slice(1))||'kien-thuc
  ['kt','de','mm'].forEach(function(k){var o=SOPEN!==null?SOPEN===k:cur.split(':')[0]===act[k];var sb=$('sub-'+k),ar=document.querySelector('[data-arr="'+k+'"]');if(sb)sb.classList.toggle('open',o);if(ar)ar.classList.toggle('open',o);});}
 function updSide(){if(!$('sub-de')||!DATA)return;var ex=ST.ex||{},cur=decodeURIComponent(location.hash.slice(1));
  function a(pre,e,lab){var s=ex[e.id],h=pre+':'+e.id;return '<a href="#'+h+'" data-sub="'+e.id+'"'+(cur===h?' class="on"':'')+'><span class="tx">'+esc(lab)+'</span><span class="pct">'+(s?s.best:0)+'/'+e.c.length+'</span></a>';}
- $('sub-kt').innerHTML=DATA.chapters.map(function(ch){var h='kien-thuc:ktch'+ch.ch,st=ex[ch.id];return '<a href="#'+h+'"'+(cur===h?' class="on"':'')+'><span class="tx">'+esc(ch.ch+' · '+chT(ch))+'</span><span class="pct">'+(st?st.best:0)+'/'+ch.c.length+'</span></a>';}).join('');
+ $('sub-kt').innerHTML=DATA.chapters.map(function(ch){var h='kien-thuc:ktch'+ch.ch,st=ex[ch.id];return '<a href="#'+h+'"'+(cur===h?' class="on"':'')+'><span class="tx">'+esc(ch.ch+' · '+chT(ch))+'</span><span class="pct">'+chR(ch)+'/'+ch.c.length+'</span></a>';}).join('');
  $('sub-de').innerHTML=DATA.exams.map(function(e){return a('de-thi',e,e.n);}).join('');
  $('sub-mm').innerHTML=DATA.casio.groups.map(function(g){var h='meo-may:'+g.id;return '<a href="#'+h+'"'+(cur===h?' class="on"':'')+'><span class="tx">'+esc(g.n.replace('Nhóm ','').replace(' – ',' · '))+'</span><span class="pct">'+(g.tips||g.nen).length+' mẹo</span></a>';}).join('');
  updArr();}
@@ -626,7 +626,7 @@ function renderResult(auto){
 /* ---------- kiến thức ---------- */
 var CURSUB='';
 function chT(ch){var k=ch.n.indexOf(' – ');return k>0?ch.n.slice(k+3):ch.n;}
-function ovList(rows){return '<div class="ovl">'+rows.map(function(r){return '<a class="li" href="#'+r.h+'"><span class="ck'+(r.done?' on':'')+'">'+(r.done?'✓':'')+'</span><span class="n">'+esc(r.n)+'</span><span class="bd"><span class="t">'+esc(r.t)+'</span><span class="s">'+esc(r.s)+'</span></span><span class="r">'+esc(r.r)+'</span></a>';}).join('')+'</div>';}
+function ovList(rows){return '<div class="ovl">'+rows.map(function(r){return '<a class="li" href="#'+r.h+'"><span class="n">'+esc(r.n)+'</span><span class="bd"><span class="t">'+esc(r.t)+'</span><span class="s">'+esc(r.s)+'</span></span><span class="r">'+esc(r.r)+'</span></a>';}).join('')+'</div>';}
 function lvCard(t,r,d,pc,extra){return '<section class="lvc"><div class="lvh"><h2>'+esc(t)+'</h2><span class="muted small">'+esc(r)+'</span></div>'+(d?'<p class="muted">'+esc(d)+'</p>':'')+(pc==null?'':'<div class="pbar"><i style="width:'+pc+'%"></i></div>')+(extra||'')+'</section>';}
 function pager2(list,i,pre){var a=list[i-1],b=list[i+1];return '<div class="pager pg2">'+(a?'<a class="btn" href="#'+pre+':'+a.id+'">← '+esc(a.lab)+'</a>':'<span></span>')+(b?'<a class="btn" href="#'+pre+':'+b.id+'">'+esc(b.lab)+' →</a>':'<span></span>')+'</div>';}
 function ktCards(ks,cnt){return '<div class="kt">'+ks.map(function(k){return '<section class="ktc" id="kt-'+k.topic+'"><h3>'+esc(k.title)+'</h3><h4>Công thức</h4><ul class="fx">'+k.f.map(function(s,i){var m=k.fm&&k.fm[i];return '<li>'+FMT(s)+(m?'<div class="fm">'+FMT(m)+'</div>':'')+'</li>';}).join('')+'</ul><div class="yb"><div><h4>Ý chính</h4><ul>'+k.y.map(function(s){return '<li>'+FMT(s)+'</li>';}).join('')+'</ul></div><div><h4>Bẫy hay gặp</h4><ul class="trap">'+k.b.map(function(s){return '<li>'+FMT(s)+'</li>';}).join('')+'</ul></div></div><div class="row"><button class="btn" type="button" data-t="'+k.topic+'">Luyện 10 câu dạng này ('+(cnt[k.topic]||0)+')</button></div></section>';}).join('')+'</div>';}
@@ -703,19 +703,21 @@ function renderKT(){
  var list=chs.map(function(ch){return {id:'ktch'+ch.ch,lab:'Chương '+ch.ch};});
  var v=$('v-kien-thuc'),sub=CURSUB,idx=-1;list.forEach(function(x,i){if(x.id===sub)idx=i;});
  function nk(ch){return DATA.kt.filter(function(k){return k.ch===ch.ch;}).length;}
- function rows(p){return ovList(chs.filter(function(e){return e.part===p;}).map(function(ch){var st=ex[ch.id];return {h:'kien-thuc:ktch'+ch.ch,n:String(ch.ch),t:chT(ch),s:ch.d,r:nk(ch)+' thẻ · '+(st?st.best:0)+'/'+ch.c.length+' câu',done:!!st};}));}
+ function rows(p){return ovList(chs.filter(function(e){return e.part===p;}).map(function(ch){var st=ex[ch.id];return {h:'kien-thuc:ktch'+ch.ch,n:String(ch.ch),t:chT(ch),s:ch.d,r:nk(ch)+' thẻ · '+chR(ch)+'/'+ch.c.length+' câu đúng'};}));}
  if(idx<0){
-  v.innerHTML='<h1 class="pt">Kiến thức cần nhớ</h1><p class="muted">Xếp theo 11 chương của đề cương. Mỗi chương có tổng quan, thẻ kiến thức, câu hỏi lý thuyết để làm bài chấm điểm, và ví dụ có số.</p><div class="row"><button class="btn" type="button" id="ltmix">Trộn 20 câu lý thuyết các chương</button></div>'+
-  '<h2 class="ph">Phần 1 – Giữa kỳ: nền tảng định giá</h2>'+rows(1)+'<h2 class="ph">Phần 2 – Cuối kỳ: đầu tư, tài trợ, phân phối</h2>'+rows(2);
-  $('ltmix').onclick=function(){stopT();var c=shuffle(all.slice()).slice(0,20);
+  v.innerHTML='<h1 class="pt">Kiến thức cần nhớ</h1><p class="muted">Xếp theo 11 chương của đề cương. Mỗi chương có tổng quan, thẻ kiến thức, câu hỏi lý thuyết để làm bài chấm điểm, và ví dụ có số.</p><div class="row"><button class="btn" type="button" id="ltmix">Trộn 10 câu lý thuyết các chương</button></div>'+
+  '<h2 class="ph">Phần 1 – Giữa kỳ: nền tảng định giá</h2><div class="row"><button class="btn" type="button" data-mix="1">Trộn 10 câu lý thuyết Phần 1</button></div>'+rows(1)+'<h2 class="ph">Phần 2 – Cuối kỳ: đầu tư, tài trợ, phân phối</h2><div class="row"><button class="btn" type="button" data-mix="2">Trộn 10 câu lý thuyết Phần 2</button></div>'+rows(2);
+  $('ltmix').onclick=function(){stopT();var c=shuffle(all.slice()).slice(0,10);
    EX={c:c,a:{},t0:Date.now(),lim:0,sub:false,inst:true,back:location.hash,title:'Lý thuyết trộn các chương · '+c.length+' câu'};snap();location.hash='lam-bai';};
+  v.querySelectorAll('button[data-mix]').forEach(function(b){b.onclick=function(){stopT();var p=+b.dataset.mix,pool=[];chs.forEach(function(ch){if(ch.part===p)pool=pool.concat(ch.c);});var c=shuffle(pool).slice(0,10);
+   EX={c:c,a:{},t0:Date.now(),lim:0,sub:false,inst:true,back:location.hash,title:'Lý thuyết trộn Phần '+p+' · '+c.length+' câu'};snap();location.hash='lam-bai';};});
  }else{
   var ch=chs[idx],ks=DATA.kt.filter(function(k){return k.ch===ch.ch;}),st=ex[ch.id];
   var tv=ch.tv||{mt:[],kn:[]},exs=DATA.st.filter(function(e){return e.ch===ch.ch&&e.vd;});
   var secs=[
    ['Tổng quan chương','<h4>Mục tiêu</h4><ul>'+tv.mt.map(function(x){return '<li>'+FMT(x)+'</li>';}).join('')+'</ul><h4>Khái niệm chính</h4><dl class="kn">'+tv.kn.map(function(x){return '<dt>'+FMT(x[0])+'</dt><dd>'+FMT(x[1])+'</dd>';}).join('')+'</dl>'],
    ['Thẻ kiến thức',ktCards(ks,cnt)],
-   ['Câu hỏi lý thuyết',lvCard('Làm bài lý thuyết '+ch.n.split(' – ')[0],(st?st.best:0)+'/'+ch.c.length+' câu đúng (cao nhất)','',st?Math.round(st.best*100/ch.c.length):0,
+   ['Câu hỏi lý thuyết',lvCard('Làm bài lý thuyết '+ch.n.split(' – ')[0],chR(ch)+'/'+ch.c.length+' câu đã làm đúng','',Math.round(chR(ch)*100/ch.c.length),
     '<p>'+ch.c.length+' câu định tính'+(st?' · lần gần nhất '+st.last+'/'+st.n+', cao nhất '+st.best+'/'+st.n:' · chưa làm')+'</p><div class="row"><button class="btn acc" type="button" data-go="'+ch.id+'">Làm chương này</button><button class="btn" type="button" data-key="'+ch.id+'">Xem đáp án</button></div>')+'<div id="lkey"></div>'],
    ['Ví dụ có số',exs.length?exs.map(function(e){return '<div class="stf"><span class="ex">'+FMT(e.f)+'</span><div class="fm">'+FMT(e.vd)+'</div>'+(e.casio?'<div class="tg">Bấm máy: '+esc(e.casio)+'</div>':'')+'</div>';}).join(''):'<p class="muted">Chương này chủ yếu là lý thuyết, chưa có ví dụ tính.</p>']];
   var op=KTA[ch.id]===undefined?0:KTA[ch.id];
@@ -737,6 +739,7 @@ function dlFile(name,text){try{var b=new Blob([text],{type:'application/json'}),
 function copyTx(t,msg){var done=function(){$(msg).textContent='Đã chép vào bộ nhớ tạm.';};var fail=function(){var ta=$('bkta');ta.value=t;ta.hidden=false;ta.select();$(msg).textContent='Máy không cho chép tự động: chọn hết chữ trong ô dưới rồi chép.';};
  try{if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,fail);else fail();}catch(e){fail();}}
 function qCh(x){return x.ch||DATA.tch[x.topic]||0;}
+function chR(ch){var n=0;ch.c.forEach(function(c){if(ST.done[c]==='r')n++;});return n;}
 function renderTK(){
  var v=$('v-thong-ke'),tot=DATA.qs.length,done=0,r=0,w=0,rows={};
  DATA.chapters.forEach(function(c){rows[c.ch]={c:c,n:0,d:0,r:0};});
@@ -849,7 +852,7 @@ addEventListener('resize',function(){CURC=null;updCase();});
 /* ---------- đề cuối kỳ ---------- */
 function exById(id){var all=DATA.exams.concat(DATA.chapters||[]);for(var i=0;i<all.length;i++)if(all[i].id===id)return all[i];return null;}
 function startExam(id){var e=exById(id);if(!e)return;stopT();
- EX=e.ch?{c:shuffle(e.c.slice()),a:{},t0:Date.now(),lim:0,sub:false,back:location.hash,title:e.n+' · '+e.c.length+' câu',eid:e.id}
+ EX=e.ch?{c:shuffle(e.c.slice()),a:{},t0:Date.now(),lim:0,sub:false,inst:true,back:location.hash,title:e.n+' · '+e.c.length+' câu',eid:e.id}
   :{c:e.c.slice(),a:{},t0:Date.now(),lim:e.min*60,sub:false,inst:true,title:e.n+' · '+e.c.length+' câu · '+e.min+' phút',eid:e.id};
  snap();if(!e.ch){if(decodeURIComponent(location.hash)==='#de-thi:'+id){renderExam();try{window.scrollTo(0,0);}catch(er){}}else location.hash='de-thi:'+id;return;}
  if(location.hash==='#lam-bai')renderExam();else location.hash='lam-bai';}
