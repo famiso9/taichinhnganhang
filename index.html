@@ -6,7 +6,7 @@
 <title>Tài chính doanh nghiệp</title>
 <meta name="claude:search" content="Trang ôn thi trắc nghiệm Tài chính doanh nghiệp bậc cao học: thư viện câu hỏi có mã, mục lục dạng sách, tìm kiếm và lọc theo dạng bài, nguồn đề. Người dùng bấm chọn đáp án, nộp bài để chấm điểm, xem lời giải từng bước, ôn lại câu sai và đọc thẻ kiến thức cần nhớ. Giống ngân hàng câu hỏi, đề thi thử có bấm giờ.">
 <style>
-:root{color-scheme:light dark;--page:light-dark(#cde5ea,#0b1220);--bg:light-dark(#ffffff,#111b2e);--ink:light-dark(#14213d,#e6edf7);--mut:light-dark(#56627a,#9aa9c2);--line:light-dark(#dbe3ee,#22324d);--panel:light-dark(#eef3fa,#16233a);--acc:light-dark(#1f6feb,#5b9dff);--acc-ink:#fff;--acc2:light-dark(#e7f0ff,#16294a);--navy:#0b2545;--navy2:light-dark(#13315c,#1a3a6b);--side:light-dark(#0b2545,#08101e);--sideink:#d6e2f5;--sideon:light-dark(#1f6feb,#2a62c9);--teal:light-dark(#0e8a7d,#3cc3b3);--ok:light-dark(#1a7f45,#4cc47f);--bad:light-dark(#c4372c,#ff7b6e);--okbg:light-dark(#e6f4ec,#13281d);--badbg:light-dark(#fbe9e7,#2d1715);--slate:light-dark(#13315c,#9cc2ff);--warn:light-dark(#b45309,#f5a524);--warnbg:light-dark(#fff3e2,#2e2210)}
+:root{color-scheme:light dark;--page:light-dark(#f4f7fb,#0b1220);--bg:light-dark(#ffffff,#111b2e);--ink:light-dark(#14213d,#e6edf7);--mut:light-dark(#56627a,#9aa9c2);--line:light-dark(#dbe3ee,#22324d);--panel:light-dark(#eef3fa,#16233a);--acc:light-dark(#1f6feb,#5b9dff);--acc-ink:#fff;--acc2:light-dark(#e7f0ff,#16294a);--navy:#0b2545;--navy2:light-dark(#13315c,#1a3a6b);--side:light-dark(#cde5ea,#08101e);--sideink:light-dark(#14213d,#d6e2f5);--sidehov:light-dark(rgba(11,37,69,.08),rgba(255,255,255,.07));--sidegrp:light-dark(#3d6670,#8ea3c4);--sideline:light-dark(rgba(11,37,69,.18),rgba(255,255,255,.14));--topbg:light-dark(#cde5ea,#0b2545);--topink:light-dark(#14213d,#ffffff);--topline:light-dark(rgba(11,37,69,.18),transparent);--qbg:light-dark(rgba(255,255,255,.7),rgba(255,255,255,.12));--qink:light-dark(#14213d,#ffffff);--qph:light-dark(#5a7a82,#b9c8e3);--qbd:light-dark(rgba(11,37,69,.18),rgba(255,255,255,.25));--tophov:light-dark(rgba(11,37,69,.08),rgba(255,255,255,.12));--sideon:light-dark(#1f6feb,#2a62c9);--teal:light-dark(#0e8a7d,#3cc3b3);--ok:light-dark(#1a7f45,#4cc47f);--bad:light-dark(#c4372c,#ff7b6e);--okbg:light-dark(#e6f4ec,#13281d);--badbg:light-dark(#fbe9e7,#2d1715);--slate:light-dark(#13315c,#9cc2ff);--warn:light-dark(#b45309,#f5a524);--warnbg:light-dark(#fff3e2,#2e2210)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--page);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;-webkit-text-size-adjust:100%;overflow-x:clip}
@@ -18,24 +18,24 @@ button{cursor:pointer}
 #err{display:none;background:#fff3c4;color:#5b4500;padding:8px 14px;font-weight:700}
 .wrap{max-width:1240px;margin:0 auto;padding:0 16px}
 /* khung giống Power Query Learning Hub: thanh trên navy, menu trái, breadcrumb */
-.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:10px;padding:8px 14px;background:var(--navy);color:#fff;min-height:58px}
-.brand{display:flex;align-items:center;gap:10px;color:#fff;font-size:17px;white-space:nowrap;text-decoration:none}
+.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:10px;padding:8px 14px;background:var(--topbg);color:var(--topink);min-height:58px;border-bottom:1px solid var(--topline)}
+.brand{display:flex;align-items:center;gap:10px;color:var(--topink);font-size:17px;white-space:nowrap;text-decoration:none}
 .logo{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:8px;background:#1f6feb;color:#fff;font-weight:800;font-size:14px;letter-spacing:.5px}
 .gsearch{flex:1;max-width:520px;margin:0 0 0 auto}
-.gsearch input{width:100%;font-size:16px;padding:9px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.12);color:#fff}
-.gsearch input::placeholder{color:#b9c8e3}
-.ico{background:none;border:0;color:#fff;font-size:20px;min-width:44px;min-height:44px;border-radius:10px;cursor:pointer}
-.ico:hover{background:rgba(255,255,255,.12)}
+.gsearch input{width:100%;font-size:16px;padding:9px 12px;border-radius:10px;border:1px solid var(--qbd);background:var(--qbg);color:var(--qink)}
+.gsearch input::placeholder{color:var(--qph)}
+.ico{background:none;border:0;color:var(--topink);font-size:20px;min-width:44px;min-height:44px;border-radius:10px;cursor:pointer}
+.ico:hover{background:var(--tophov)}
 #menuBtn{display:none}
 .shell{display:flex;align-items:flex-start}
 aside{position:sticky;top:58px;height:calc(100vh - 58px);overflow-y:auto;width:300px;flex:0 0 300px;background:var(--side);color:var(--sideink);padding:12px 8px 40px}
 aside a{display:flex;align-items:center;gap:10px;color:var(--sideink);padding:9px 12px;border-radius:8px;font-size:15px;text-decoration:none}
-aside a:hover{background:rgba(255,255,255,.07)}
+aside a:hover{background:var(--sidehov)}
 aside a.on{background:var(--sideon);color:#fff}
 aside .arr{margin-left:auto;display:inline-grid;place-items:center;width:28px;height:28px;border-radius:6px;font-size:13px;transition:transform .15s}
-aside .arr:hover{background:rgba(255,255,255,.12)}
+aside .arr:hover{background:var(--sidehov)}
 aside .arr.open{transform:rotate(90deg)}
-aside .sub{display:none}aside .sub.open{display:block;margin:2px 0 6px 21px;padding-left:4px;border-left:1px solid rgba(255,255,255,.14)}
+aside .sub{display:none}aside .sub.open{display:block;margin:2px 0 6px 21px;padding-left:4px;border-left:1px solid var(--sideline)}
 aside .sub a{padding:6px 10px 6px 10px;font-size:13.5px;gap:8px}
 aside .sub .tx{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 aside .pct{margin-left:auto;font-size:11px;opacity:.6;flex:none}
@@ -80,7 +80,7 @@ h2.ph{font-size:20px;margin:24px 0 8px}
 .tkc b{font-size:12px;color:var(--ink);font-weight:600}
 @media(max-width:600px){.tkr{grid-template-columns:minmax(0,1fr) 80px}.tkbars{grid-column:1/-1;grid-row:2}}
 aside .ic{flex:0 0 20px;text-align:center;font-size:16px;opacity:.9}
-aside .grp{font-size:12px;color:#8ea3c4;margin:14px 12px 4px;font-weight:600}
+aside .grp{font-size:12px;color:var(--sidegrp);margin:14px 12px 4px;font-weight:600}
 .scrim{display:none}
 main{flex:1;padding:14px 22px 80px;max-width:1200px}
 .crumb{font-size:14px;color:var(--mut);margin:4px 0 10px}
